@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>suspromax - max's den</title>
+    <meta name="description" content="Exploring the sus side of promax" />
+    <link rel="stylesheet" href="/old/css/styles.css" />
+
+    <style>
+      @import url("https://fonts.cdnfonts.com/css/aileron?styles=20899");
+      @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Aileron", sans-serif;
+        background-color: #f0f0f0;
+        color: #333;
+        min-height: 100vh;
+        padding: 40px 20px;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      body.dark-mode {
+        background-color: black;
+        color: white;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .back-btn {
+        display: inline-block;
+        padding: 10px 20px;
+        background: #1f1f1f;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        margin-bottom: 30px;
+        font-size: 16px;
+        transition: background 0.3s ease;
+      }
+
+      .back-btn:hover {
+        background: #333333;
+      }
+
+      body.dark-mode .back-btn {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      body.dark-mode .back-btn:hover {
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      h1 {
+        font-size: 60px;
+        margin-bottom: 20px;
+      }
+
+      body.dark-mode h1 {
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .subtitle {
+        font-family: "Montserrat", sans-serif;
+        font-size: 20px;
+        margin-bottom: 40px;
+        opacity: 0.9;
+      }
+
+      .content {
+        background: white;
+        border-radius: 15px;
+        padding: 40px;
+        margin-bottom: 30px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      body.dark-mode .content {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        box-shadow: none;
+      }
+
+      h2 {
+        font-family: "Montserrat", sans-serif;
+        font-size: 28px;
+        margin-bottom: 15px;
+        font-weight: 600;
+      }
+
+      p {
+        font-family: "Montserrat", sans-serif;
+        font-size: 18px;
+        line-height: 1.8;
+        margin-bottom: 20px;
+        font-weight: 300;
+      }
+
+      .grid {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 30px;
+        max-height: 280px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        scroll-snap-type: y mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 80px 0;
+        position: relative;
+      }
+
+      .grid::-webkit-scrollbar {
+        display: none;
+      }
+
+      .grid::before,
+      .grid::after {
+        content: '';
+        position: sticky;
+        left: 0;
+        right: 0;
+        height: 80px;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .grid::before {
+        top: 0;
+        background: linear-gradient(to bottom, 
+          white 0%, 
+          rgba(255, 255, 255, 0.8) 50%, 
+          transparent 100%);
+      }
+
+      .grid::after {
+        bottom: 0;
+        background: linear-gradient(to top, 
+          white 0%, 
+          rgba(255, 255, 255, 0.8) 50%, 
+          transparent 100%);
+      }
+
+      body.dark-mode .grid::before {
+        background: linear-gradient(to bottom, 
+          black 0%, 
+          rgba(0, 0, 0, 0.8) 50%, 
+          transparent 100%);
+      }
+
+      body.dark-mode .grid::after {
+        background: linear-gradient(to top, 
+          black 0%, 
+          rgba(0, 0, 0, 0.8) 50%, 
+          transparent 100%);
+      }
+
+      .card {
+        background: #f8f8f8;
+        padding: 15px;
+        border-radius: 10px;
+        text-align: center;
+        transition: transform 0.3s ease, background 0.3s ease, opacity 0.3s ease;
+        flex-shrink: 0;
+        scroll-snap-align: center;
+        opacity: 0.5;
+        transform: scale(0.9);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .card:hover {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      body.dark-mode .card {
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      body.dark-mode .card:hover {
+        background: rgba(255, 255, 255, 0.25);
+      }
+
+      .card h3 {
+        font-size: 22px;
+        margin-bottom: 5px;
+        line-height: 1;
+      }
+
+      .card p {
+        font-size: 15px;
+        margin: 0;
+        line-height: 1.15;
+        font-weight: 600;
+        color: #1f1f1f;
+      }
+
+      body.dark-mode .card p {
+        color: white;
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 40px;
+        }
+
+        .content {
+          padding: 25px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <button
+      class="logo"
+      onclick="toggleDarkMode()"
+      aria-label="Toggle dark mode"
+      type="button"
+    >
+      <img id="logo-image" src="/old/assets/dark.svg" alt="Dark mode toggle icon" />
+    </button>
+    <div class="container">
+      <a href="/old/" class="back-btn">back to home</a>
+
+      <h1>suspromax</h1>
+      <p class="subtitle">when pro becomes sus</p>
+
+      <div class="content">
+        <h2>what is this?</h2>
+        <p>
+          suspromax is a collection of questionable coding decisions,
+          over-engineered solutions, and experiments that somehow work. it's the
+          place where "best practices" go to rest, and creativity takes over.
+        </p>
+        <p>
+          think of it as a playground for ideas that make you go "wait, that
+          actually works?" or "why would anyone do this?" spoiler: because it's
+          fun.
+        </p>
+      </div>
+
+      <div class="content">
+        <h2>featured experiments</h2>
+        <div class="grid">
+          <div class="card">
+            <p>random projects that probably shouldn't exist</p>
+          </div>
+          <div class="card">
+            <p>tools that solve problems nobody asked about</p>
+          </div>
+          <div class="card">
+            <p>creative coding experiments</p>
+          </div>
+          <div class="card">
+            <p>automations that automate automation</p>
+          </div>
+          <div class="card">
+            <p>diy racing sim with questionable ergonomics</p>
+          </div>
+          <div class="card">
+            <p>custom mechanical keyboards nobody needs</p>
+          </div>
+          <div class="card">
+            <p>websites that break every design rule</p>
+          </div>
+          <div class="card">
+            <p>scripts that do one thing perfectly wrong</p>
+          </div>
+          <div class="card">
+            <p>hardware hacks held together by hope</p>
+          </div>
+          <div class="card">
+            <p>algorithms optimized for chaos</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <h2>coming eventually</h2>
+        <p>
+          more sus content is on the way. currently cooking up some interesting
+          things. check back later for actual projects and less placeholder
+          text.
+        </p>
+      </div>
+    </div>
+    <script>
+      function toggleDarkMode() {
+        var element = document.body;
+        element.classList.toggle("dark-mode");
+
+        var logoImage = document.getElementById("logo-image");
+
+        if (logoImage.src.endsWith("dark.svg")) {
+          logoImage.src = "/old/assets/white.svg";
+          localStorage.setItem("darkMode", "enabled");
+        } else {
+          logoImage.src = "/old/assets/dark.svg";
+          localStorage.setItem("darkMode", "disabled");
+        }
+      }
+
+      // Check for saved dark mode preference
+      if (localStorage.getItem("darkMode") === "enabled") {
+        document.body.classList.add("dark-mode");
+        document.getElementById("logo-image").src = "/old/assets/white.svg";
+      }
+    </script>
+  </body>
+</html>
